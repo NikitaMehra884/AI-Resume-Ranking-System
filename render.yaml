@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ai-resume-ranking-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: DATABASE_URL
+        sync: false # Set to PostgreSQL URL (Neon / Supabase / Render Postgres) for persistent data
+      - key: BACKEND_CORS_ORIGINS
+        sync: false # Set to your Vercel frontend URL, e.g. https://ai-resume-ranking-system.vercel.app
+      - key: BACKEND_CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: GEMINI_API_KEY
+        sync: false # Optional: enables external LLM mode
+      - key: OPENAI_API_KEY
+        sync: false # Optional: enables external LLM mode

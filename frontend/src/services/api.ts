@@ -1,7 +1,17 @@
 import axios from 'axios';
 
+const resolveApiBaseUrl = (): string => {
+  const configured = import.meta.env.VITE_API_URL?.trim();
+  if (!configured) {
+    // Uses Vite dev proxy (/api -> backend) locally, or same-origin /api/v1 if reverse-proxied
+    return '/api/v1';
+  }
+  const normalized = configured.replace(/\/+$/, '');
+  return normalized.endsWith('/api/v1') ? normalized : `${normalized}/api/v1`;
+};
+
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8001/api/v1',
+  baseURL: resolveApiBaseUrl(),
   headers: {
     'Content-Type': 'application/json',
   },
